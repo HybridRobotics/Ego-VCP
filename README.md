@@ -10,7 +10,7 @@
 
 🌐 [Project Page](https://ego-vcp.github.io/) | 
 📄 [arXiv](https://arxiv.org/abs/2510.11682) | 
-<img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="HuggingFace" height="15">[ Dataset](https://huggingface.co/datasets/Hang917/EgoVCP_Dataset/tree/main)
+<img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="HuggingFace" height="15">[ Dataset](https://huggingface.co/datasets/Hang917/EgoVCP_Dataset/tree/main) | 
 ⚙️[ checkpoint](wm_logs)
 
 

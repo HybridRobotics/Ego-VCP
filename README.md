@@ -17,7 +17,7 @@
 
 This repository provides official implementation of the paper "[Ego-Vision World Model for Humanoid Contact Planning](https://ego-vcp.github.io/)", which provides a complete workflow for learning humanoid ego-vision world model and planning for contact in Isaac Lab. 
 
-**Maintainer**: Hang Liu  
+**Maintainer**: [Hang Liu](https://66lau.github.io/)  
 **Contact**: hangliu@umich.edu
 
 
@@ -59,9 +59,9 @@ Successful execution should spawn a set of simulated robots performing random in
 
 ```bash
 # We also offer trained checkpoint for you to play quickly
-python ego_vcp/scripts/play_wm.py --task=g1_ball --enable_cameras --num_envs=1 --device=cpu --test --model_path='wm_logs/all/ckpt1/world_model_epoch_20.pt'
-python ego_vcp/scripts/play_wm.py --task=g1_wall --enable_cameras --num_envs=1 --device=cpu --test --model_path='wm_logs/all/ckpt1/world_model_epoch_20.pt'
-python ego_vcp/scripts/play_wm.py --task=g1_tunnel --enable_cameras --num_envs=1 --device=cpu --test --model_path='wm_logs/all/ckpt1/world_model_epoch_20.pt'
+python ego_vcp/scripts/play_wm.py --task=g1_ball --enable_cameras --num_envs=1 --device=cpu --test --model_path='wm_logs/all/world_model.pt'
+python ego_vcp/scripts/play_wm.py --task=g1_wall --enable_cameras --num_envs=1 --device=cpu --test --model_path='wm_logs/all/world_model.pt'
+python ego_vcp/scripts/play_wm.py --task=g1_tunnel --enable_cameras --num_envs=1 --device=cpu --test --model_path='wm_logs/all/world_model.pt'
 ```
 
 <div align="center">

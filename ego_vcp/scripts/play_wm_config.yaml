@@ -1,7 +1,7 @@
 # World Model Inference Configuration
 
 model:
-  checkpoint_path: "wm_logs/all/ckpt1/world_model_epoch_20.pt"
+  checkpoint_path: "wm_logs/all/world_model.pt"
   
   # Model architecture (should match training config)
   recurrent_latent_dims: 256

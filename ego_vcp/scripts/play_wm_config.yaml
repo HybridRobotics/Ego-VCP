@@ -1,0 +1,46 @@
+# World Model Inference Configuration
+
+model:
+  checkpoint_path: "wm_logs/all/ckpt1/world_model_epoch_20.pt"
+  
+  # Model architecture (should match training config)
+  recurrent_latent_dims: 256
+  obs_encoder_output_dims: 32
+  gru_hidden_dim: 256
+  image_height: 48
+  image_width: 64
+  obs_encoder_hidden_dims: [128, 64]
+  obs_predictor_hidden_dims: [64, 128]
+  reward_decoder_hidden_dims: [128, 64, 32]
+  q_decoder_hidden_dims: [256, 128, 64]
+  termination_decoder_hidden_dims: [128, 64, 32] 
+  obs_decoder_hidden_dims: [128, 256, 256]
+
+smpc:
+  horizon: 4
+  num_samples: 2000
+  num_elites: 64
+  max_std: 1.0
+  min_std: 0.01
+  iterations: 1 # for fast inference
+  temperature: 1
+  smoothness_weight: 0.00
+  
+
+environment:
+  num_envs: 1
+  max_episode_length_s: 40.0 
+  env_spacing: 5.0
+
+  disable_noise: true # disable noise for low level controller for fair evaluation, but still maintain camera noise
+  disable_domain_randomization: true
+
+
+device: "cuda"                             # Device to use: "cuda" or "cpu"
+
+# Reproducibility
+seed: 42                                   # Random seed
+
+evaluate:
+  enabled: true
+  steps: 150

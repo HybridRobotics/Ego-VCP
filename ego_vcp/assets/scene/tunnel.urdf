@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<robot name="tunnel">
+  <link name="tunnel_link">
+
+    <!-- up wall 0.05，bottom z = 1.10，top z = 1.15 -->
+    <visual>
+      <origin xyz="0 0 1.16" rpy="0 0 0"/>
+      <geometry><box size="1.3 1.3 0.05"/></geometry>
+      <material name="gray"><color rgba="0.5 0.5 0.5 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 1.16" rpy="0 0 0"/>
+      <geometry><box size="1.3 1.3 0.05"/></geometry>
+    </collision>
+
+    <!-- left wall 0.05，height 1.10，bottom z = 0 -->
+    <visual>
+      <origin xyz="0 -0.65 0.55" rpy="0 0 0"/>
+      <geometry><box size="1.3 0.05 1.45"/></geometry>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.65 0.55" rpy="0 0 0"/>
+      <geometry><box size="1.3 0.05 1.45"/></geometry>
+    </collision>
+
+    <!-- right wall 0.05，height 1.10，bottom z = 0 -->
+    <visual>
+      <origin xyz="0 0.65 0.55" rpy="0 0 0"/>
+      <geometry><box size="1.3 0.05 1.45"/></geometry>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0.65 0.55" rpy="0 0 0"/>
+      <geometry><box size="1.3 0.05 1.45"/></geometry>
+    </collision>
+
+    <!-- merge inertia: center of mass at (0,0,0.575) -->
+    <inertial>
+      <origin xyz="0 0 0.575" rpy="0 0 0"/>
+      <mass value="30"/>
+      <inertia ixx="1" iyy="1" izz="1" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+
+  </link>
+</robot>

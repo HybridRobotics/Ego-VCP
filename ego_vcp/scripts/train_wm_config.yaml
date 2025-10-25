@@ -1,0 +1,67 @@
+# World Model Training Configuration
+# This file contains all hyperparameters for training the world model
+
+# Data Configuration
+data:
+  data_dir: "dataset/EgoVCP_Dataset/ball"  # Directory containing training data
+  train_ratio: 0.95                         # Train/validation split ratio
+  sequence_length: 24                      # Length of trajectory sequences
+  
+# DataLoader Configuration  
+dataloader:
+  batch_size: 1024                           # Batch size for training
+  num_workers: 0                           # Number of data loading workers
+  pin_memory: true                         # Pin memory for faster GPU transfer
+  drop_last: true                          # Drop last incomplete batch
+  shuffle: true                            # Shuffle training data
+
+# Model Configuration
+model:
+  recurrent_latent_dims: 256              # Hidden state dimension of GRU
+  obs_encoder_output_dims: 32             # Output dimension of observation encoder
+  gru_hidden_dim: 256                      # Hidden dimension of GRU cell
+  image_height: 48                         # Height of the image
+  image_width: 64                          # Width of the image
+
+  # Encoder/Decoder architectures
+  obs_encoder_hidden_dims: [128, 64] # Hidden layers for obs encoder
+  obs_predictor_hidden_dims: [64, 128] # Hidden layers for dynamic encoder
+  reward_decoder_hidden_dims: [128, 64, 32] # Hidden layers for reward decoder
+  q_decoder_hidden_dims: [256, 128, 64] # Hidden layers for q decoder
+  termination_decoder_hidden_dims: [128, 64, 32] # Hidden layers for termination decoder
+  obs_decoder_hidden_dims: [128, 256, 256] # Hidden layers for obs decoder
+
+# Training Configuration
+training:
+  epochs: 26                              # Total number of training epochs
+  device: "cuda:0"                           # Training device: cuda or cpu
+  latent_pretrain_epoch: 0                # Epoch to start training reward and Q value (before this, only obs/latent training)
+
+# Optimizer Configuration  
+optimizer:
+  name: "AdamW"                            # Optimizer type
+  lr: 0.001                                 # Learning rate
+  weight_decay: 0.0001                       # Weight decay for regularization
+  betas: [0.9, 0.999]                      # Adam beta parameters
+  eps: 0.00000001                                # Adam epsilon parameter
+
+# Learning Rate Scheduler
+scheduler:
+  name: "CosineAnnealingLR"                # Scheduler type
+  T_max: 1000                              # Maximum number of iterations for cosine annealing
+  eta_min: 1e-6                            # Minimum learning rate
+  
+# Logging and Checkpointing
+logging:
+  project_name: "ego_vcp"     # Wandb project name
+  log_interval: 10                         # Print loss every N batches
+  save_interval: 5                        # Save model every N epochs
+  
+  # Wandb configuration
+  wandb:
+    enabled: true                          # Enable wandb logging
+    entity: null                           # Wandb entity (username/team)
+    tags: ["world-model"]           # Tags for the run
+    notes: "World model training"  # Run description
+    
+seed: -1

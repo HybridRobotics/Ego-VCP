@@ -1,7 +1,6 @@
 *.egg-info
 *.pyc
 outputs
-logs
 run_bash.sh
 wandb
 *.npz
@@ -18,3 +17,4 @@ wandb
 !wm_logs/ball/**
 !wm_logs/wall/**
 !wm_logs/tunnel/**
+!logs/g1_flat/pre-trained/exported/**

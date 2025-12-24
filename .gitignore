@@ -18,3 +18,4 @@ wandb
 !wm_logs/wall/**
 !wm_logs/tunnel/**
 !logs/g1_flat/pre-trained/exported/**
+!logs/g1_flat/pre-trained/**
